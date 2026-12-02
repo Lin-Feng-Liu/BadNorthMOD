@@ -1,19 +1,33 @@
-打开steam，右键北方绝境，鼠标移动至“管理”，然后点击“浏览本地文件”
+【一、老版本升级特别注意（必看！）】
+如果你的版本是从旧灰复燃 v3.0 或低于 v3.0 的版本升级上来的，在安装本 MOD 之前，请务必【先】完成以下清理操作：
+1. 删掉：SteamLibrary\steamapps\common\BadNorth\BadNorth_Data\Managed 路径下的 Assembly-CSharp.dll 文件；
+2. 如果游戏目录里已有旧版的 BepInEx 文件夹，建议先将旧的 BepInEx 文件夹一并删掉；
+3. 在 Steam 里找到“验证游戏的完整性”并点击（找不到上网搜），等待 Steam 重新下载干净的原版文件。
 
-直接将文件夹里的BepInEx，.doorstop_version.dll，doorstop_config.ini和winhttp.dll拖进当前页面，保证这四个文件和BadNorth.exe在一个路径下。
+（原因说明：
+① v3.0 及之前一部分 mod 功能是靠修改源码 Assembly-CSharp.dll 实现的，现在已全部重构为 BepInEx 插件以提升兼容性，必须先通过验证完整性还原干净的 Assembly-CSharp.dll。
+② 本版本已将游戏从 32 位升级至 64 位，覆盖了 BadNorth.exe 等运行文件。如果你在安装本 MOD 之后再去点 Steam“验证游戏的完整性”，Steam 会把 64 位运行文件重新洗回 32 位原版导致 MOD 失效！所以一旦验证过游戏完整性，需要重新进行下方的安装步骤。）
 
 
-安装mod可能会清理掉你原来的战役，所以这边推荐你备份一下你的战役存档：
-打开这个路径：
+【二、安装步骤】
+1. 打开 Steam，右键《北方绝境 (Bad North)》，鼠标移动至“管理”，点击“浏览本地文件”（此时你会看到 BadNorth.exe 所在的游戏根目录）。
+2. 打开本压缩包内的“MOD”文件夹，全选里面的所有文件和文件夹：
+   - BadNorth_Data
+   - BepInEx
+   - Mono
+   - .doorstop_version
+   - BadNorth.exe
+   - doorstop_config.ini
+   - UnityCrashHandler64.exe
+   - UnityPlayer.dll
+   - winhttp.dll
+   - WinPixEventRuntime.dll
+3. 将它们直接拖进刚才打开的游戏根目录（即 BadNorth.exe 所在路径），弹出提示时选择“替换目标中的文件”即可完成 64 位升级与 MOD 安装。
+
+
+【三、存档备份建议】
+安装或更新 MOD 可能会清理掉你原来的战役，推荐你在安装前备份一下战役存档：
+打开路径：
 C:\Users\“你的用户名”\AppData\LocalLow\Plausible Concept\Bad North
 
-在这个路径下你会看到一个“Saves”文件夹，这个是你的存档文件。
-
-
-
-
-如果你的版本是从旧灰复燃v3.0或者低于3.0的版本升级上来的，这边需要你额外进行一个操作：
-删掉：SteamLibrary\steamapps\common\BadNorth\BadNorth_Data\Managed 这个路径下的 Assembly-CSharp.dll 这个文件，
-然后在steam里找到“验证游戏的完整性”并点击（找不到上网搜）。
-
-具体原因是因为v3.0及之前，一部分mod功能是靠修改源码，也就是Assembly-CSharp.dll 来实现的。现在为了提升对其他mod的兼容性，我重构了所有依靠修改源码实现的功能，所以原来混杂着mod的Assembly-CSharp.dll必须被清理掉，并依靠steam的验证游戏完整性来下载一份没有被修改过的Assembly-CSharp.dll。
+在这个路径下你会看到一个“Saves”文件夹，这个就是你的存档文件夹，复制一份留作备份即可。
