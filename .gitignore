@@ -1,3 +1,5 @@
-# BepInEx 运行时生成文件
-MOD/BepInEx/LogOutput.log
-MOD/BepInEx/cache/
+# 本地 MOD 成品与发布压缩包
+/MOD/
+/*.zip
+/*.7z
+/*.rar
